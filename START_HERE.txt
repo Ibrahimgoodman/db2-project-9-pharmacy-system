@@ -1,0 +1,68 @@
+PROJECT 9   /   PHARMACY SYSTEM
+Read Pharmacy_Guide.pdf for the design, test results and six-person plan.
+Source: Database-2_Projects_Ideas.pdf, general rules pp. 1-3 and project pp. 19-20.
+
+SETUP
+Use a dedicated, writable Oracle lab PDB on one instance. The setup creates
+powerful accounts exactly as the assignment requests. Do not use a production
+or shared class database without an isolated PDB. No accounts are dropped.
+Use clean sessions, no other work pending, and auto-commit OFF throughout.
+Use the same service for every account. FREEPDB1 is an example. Ask your lab
+administrator for the PDB service if it differs. Do not enter CDB$ROOT.
+
+SQL*Plus: start in the extracted Pharmacy folder. Use sqlplus /nolog then
+  CONNECT sys@//localhost:1521/FREEPDB1 AS SYSDBA
+  @01_dba.sql
+Enter the existing SYS password at login. At the script prompts choose new,
+different lab passwords (e.g. 16-24 mixed letters and digits starting with
+a letter, following local policy). Avoid quotes, ampersands and whitespace.
+Use interactive SQL*Plus for 01 and 02. Piped input can break ACCEPT HIDE.
+Note the permanent tablespace shown in 01. For each subsequent file connect
+as its account, for example
+  CONNECT manager_user@//localhost:1521/FREEPDB1
+  @02_manager.sql
+Type the tablespace from 01 when asked. Use an ordinary unquoted tablespace
+name such as USERS. Use separate sessions for the locks directory.
+
+SQL Developer: make a connection per account using Service name, the same
+host, port and PDB. SYS uses SYSDBA, all others use Default. Turn off automatic
+commit. After 01 and 02 in SQL*Plus, open the remaining scripts under the
+specified connections and use Run Script (F5). Use Script Output. If output
+is truncated, raise the script output line limit. Keep the same session for
+each letter throughout a locking demo. Do not reconnect during a demo.
+
+ORDER                 CONNECT AS         WHAT TO CHECK
+01_dba.sql            SYS AS SYSDBA      Manager and role created
+02_manager.sql        MANAGER_USER       USER2 unlocked, manager SID and serial
+03_owner.sql          USER1              All objects valid, 5 medicines, 5 customers
+04_entry.sql          USER2              Five direct sales with totals
+05_dba_proof.sql      SYS AS SYSDBA      ADMIN_OPTION and GRANTABLE, quota, status
+06_tests.sql          USER1              Expected errors caught, sale 6, audit log
+07_report.sql         USER1              PASS and three stock labels
+08_rollback_check.sql USER2              Optional edge cases, all rolled back
+
+01-04 and 06 are one-time steps. 05, 07 and 08 can be repeated on the
+completed sample. If a step fails, stop and inspect the first error.
+Oracle DDL commits automatically. A failed setup can leave objects behind.
+Use a fresh lab PDB for a full restart. Never drop other students' accounts.
+
+LOCKS: ONE FILE AT A TIME IN THE ORDER BELOW
+Use three independent sessions A = USER1, B = USER2, C = MANAGER_USER.
+From the Pharmacy folder run @locks/i1_A.sql, etc. In SQL Developer, use
+F5 on each individual file in its indicated connection. Leave sessions open.
+  i1_A  -> i2_B (waits) -> i3_C (capture both rows) -> i4_A -> i5_B
+Wait for B's "1 row updated" after i4 before running i5.
+  j1_A  -> j2_B -> j3_A (waits) -> j4_B -> wait for ORA-00060
+Run j5_both.sql in the error session FIRST. When the other update finishes,
+run j5_both.sql in that second session too. Re-run 07 as USER1.
+Do not run the locks folder as a batch. If interrupted, roll back all open
+transactions in A and B. If i3 returns no rows check that B is waiting and
+both sessions are on the same instance, PDB and row with auto-commit off.
+
+EVIDENCE
+The evidence folder contains actual SQL*Plus results from the test database.
+Spaces have been normalized and temporary paths replaced by file names.
+09_locks.txt combines asynchronous sessions with account and file labels.
+Times, SIDs, serials, sequence gaps and deadlock victims can vary.
+Capture your own local results for a live presentation. Never show passwords.
+The optional check and lock demos can consume sequence values on rollback.

@@ -1,0 +1,93 @@
+user1 SID
+--------------------------------------------------------------------------------
+56
+
+1 row selected.
+user2 SID
+--------------------------------------------------------------------------------
+220
+
+1 row selected.
+manager_user SID
+--------------------------------------------------------------------------------
+60
+
+1 row selected.
+
+i1_A.sql user1
+-- New USER1 session. Keep it open.
+whenever sqlerror continue none
+set autocommit off
+UPDATE Sales SET SaleDate=SaleDate+1/1440 WHERE SaleID=1;
+user1 1 row updated.
+
+i2_B.sql user2
+-- New USER2 session. This waits until i4.
+whenever sqlerror continue none
+set autocommit off
+UPDATE user1.Sales SET SaleDate=SaleDate+2/1440 WHERE SaleID=1;
+
+i3_C.sql manager_user
+-- MANAGER_USER in the same PDB and instance. Run while B is waiting.
+set linesize 170
+set pagesize 100
+COLUMN actor FORMAT A10
+COLUMN username FORMAT A14
+COLUMN event FORMAT A42
+SELECT CASE WHEN s.sid=w.blocking_session THEN 'BLOCKER' ELSE 'WAITER' END AS actor,
+       s.username,s.sid,s.serial#,s.event,s.blocking_session
+FROM v$session w JOIN v$session s ON s.sid IN (w.sid,w.blocking_session)
+WHERE w.username='USER2' AND w.blocking_session IS NOT NULL
+  AND w.event='enq: TX - row lock contention'
+ORDER BY actor;
+manager_user ACTOR         USERNAME              SID    SERIAL# EVENT                                      BLOCKING_SESSION
+---------- -------------- ---------- ---------- ------------------------------------------ ----------------
+BLOCKER    USER1                  56      18613 SQL*Net message from client
+WAITER     USER2                 220      58267 enq: TX - row lock contention                            56
+
+2 rows selected.
+
+i4_A.sql user1
+ROLLBACK;
+user1 Rollback complete.
+user2 1 row updated.
+
+i5_B.sql user2
+ROLLBACK;
+user2 Rollback complete.
+
+j1_A.sql user1
+-- USER1 holds the Sales row.
+whenever sqlerror continue none
+set autocommit off
+UPDATE Sales SET SaleDate=SaleDate+1/1440 WHERE SaleID=2;
+user1 1 row updated.
+
+j2_B.sql user2
+-- USER2 holds the Medicines row.
+whenever sqlerror continue none
+set autocommit off
+UPDATE user1.Medicines SET StockQuantity=StockQuantity+1 WHERE MedicineID=2;
+user2 1 row updated.
+
+j3_A.sql user1
+UPDATE Medicines SET StockQuantity=StockQuantity+2 WHERE MedicineID=2;
+
+j4_B.sql user2
+UPDATE user1.Sales SET SaleDate=SaleDate+2/1440 WHERE SaleID=2;
+user1 UPDATE Medicines SET StockQuantity=StockQuantity+2 WHERE MedicineID=2
+                                   *
+ERROR at line 1:
+ORA-00060: deadlock detected while waiting for resource
+Help: https://docs.oracle.com/error-help/db/ora-00060/
+
+j5_both.sql user1
+-- Run FIRST in the session that received ORA-00060, THEN in the other.
+ROLLBACK;
+user1 Rollback complete.
+user2 1 row updated.
+
+j5_both.sql user2
+-- Run FIRST in the session that received ORA-00060, THEN in the other.
+ROLLBACK;
+user2 Rollback complete.

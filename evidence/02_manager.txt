@@ -1,0 +1,34 @@
+@02_manager.sql
+
+PL/SQL procedure successfully completed.
+
+New USER1 password:
+New USER2 password:
+Permanent tablespace printed in 01 (usually USERS): USERS
+
+User created.
+
+
+User created.
+
+
+User altered.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+User altered.
+
+
+User altered.
+
+
+USERNAME                  SID    SERIAL#
+------------------ ---------- ----------
+MANAGER_USER              219      53413
+
+02 complete. Connect as USER1 next.

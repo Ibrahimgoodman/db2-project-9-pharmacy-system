@@ -1,0 +1,48 @@
+Session altered.
+
+
+GRANTEE          GRANTED_ROLE       ADM
+---------------- ------------------ ---
+MANAGER_USER     MANAGER_ROLE       NO
+
+
+GRANTEE          PRIVILEGE                ADM
+---------------- ------------------------ ---
+MANAGER_ROLE     ALTER USER               NO
+MANAGER_ROLE     CREATE SESSION           NO
+MANAGER_ROLE     CREATE USER              NO
+MANAGER_ROLE     GRANT ANY PRIVILEGE      NO
+USER1            CREATE PROCEDURE         NO
+USER1            CREATE SEQUENCE          NO
+USER1            CREATE SESSION           YES
+USER1            CREATE TABLE             NO
+USER1            CREATE TRIGGER           NO
+USER1            CREATE VIEW              NO
+USER2            CREATE SESSION           NO
+
+11 rows selected.
+
+
+GRANTEE          OWNER        TABLE_NAME             PRIVILEGE                GRA
+---------------- ------------ ---------------------- ------------------------ ---
+MANAGER_ROLE     SYS          V_$SESSION             SELECT                   NO
+USER2            USER1        CUSTOMERS              SELECT                   NO
+USER2            USER1        MEDICINES              SELECT                   YES
+USER2            USER1        MEDICINES              UPDATE                   NO
+USER2            USER1        REGISTER_SALE          EXECUTE                  NO
+USER2            USER1        SALES                  INSERT                   NO
+USER2            USER1        SALES                  SELECT                   NO
+USER2            USER1        SALES                  UPDATE                   NO
+USER2            USER1        SALES_LOG              SELECT                   NO
+
+9 rows selected.
+
+
+USERNAME         TABLESPACE_NAME         MAX_BYTES
+---------------- ---------------------- ----------
+USER1            USERS                          -1
+
+
+USERNAME         ACCOUNT_STATUS
+---------------- --------------------------------
+USER2            OPEN

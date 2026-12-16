@@ -1,0 +1,86 @@
+Session altered.
+
+Part d -- expect 13.875, 18, Paracetamol, 0 and 0
+
+ MEAN_SALE
+----------
+    13.875
+
+
+CUSTOMER_1
+----------
+        18
+
+
+BEST_SELLER
+--------------------
+Paracetamol
+
+
+  NO_SALES
+----------
+         0
+
+
+MISSING_CUSTOMER
+----------------
+               0
+
+Part f -- status reflects stock now, even for earlier sales
+Customer | Medicine | Category | Sale date | Units | Total | Stock
+Maya Ali | Paracetamol | Pain relief | 2025-03-01 00:01:00 | 2 | 9.00 | IN STOCK
+Omar Sami | Ibuprofen | Pain relief | 2025-03-02 00:00:00 | 4 | 24.00 | LOW STOCK
+Lina Noor | Amoxicillin | Antibiotics | 2025-03-03 00:00:00 | 1 | 12.50 | OUT OF STOCK
+Rami Adel | Cetirizine | Allergy | 2025-03-04 00:00:00 | 5 | 15.00 | IN STOCK
+Sara Zaki | Paracetamol | Pain relief | 2025-03-05 00:00:00 | 3 | 13.50 | IN STOCK
+Maya Ali | Paracetamol | Pain relief | 2026-12-15 20:24:03 | 2 | 9.00 | IN STOCK
+
+PL/SQL procedure successfully completed.
+
+Part g -- include medicines with no sales
+
+MEDICINEID NAME                UNITSSOLD    REVENUE
+---------- ------------------ ---------- ----------
+         1 Paracetamol                 7       31.5
+         2 Ibuprofen                   4         24
+         3 Amoxicillin                 1       12.5
+         4 Cetirizine                  5         15
+         5 Vitamin C                   0          0
+
+Part h -- two views
+
+    SALEID MEDICINEID CUSTOMERID CUSTOMERNAME     MEDICINENAME       CATEGORY         SALEDATE              QUANTITY      TOTAL
+---------- ---------- ---------- ---------------- ------------------ ---------------- ------------------- ---------- ----------
+         1          1          1 Maya Ali         Paracetamol        Pain relief      2025-03-01 00:01:00          2          9
+         2          2          2 Omar Sami        Ibuprofen          Pain relief      2025-03-02 00:00:00          4         24
+         3          3          3 Lina Noor        Amoxicillin        Antibiotics      2025-03-03 00:00:00          1       12.5
+         4          4          4 Rami Adel        Cetirizine         Allergy          2025-03-04 00:00:00          5         15
+         5          1          5 Sara Zaki        Paracetamol        Pain relief      2025-03-05 00:00:00          3       13.5
+         6          1          1 Maya Ali         Paracetamol        Pain relief      2026-12-15 20:24:03          2          9
+
+6 rows selected.
+
+
+CATEGORY          SALECOUNT TOTALQUANTITY TOTALREVENUE
+---------------- ---------- ------------- ------------
+Allergy                   1             5           15
+Antibiotics               1             1         12.5
+Pain relief               4            11         55.5
+
+
+OBJECT_NAME                  OBJECT_TYPE             STATUS
+---------------------------- ----------------------- -------
+AVG_SALE_TOTAL               FUNCTION                VALID
+BEST_SELLING_MEDICINE        FUNCTION                VALID
+CUSTOMER_SPENDING            FUNCTION                VALID
+REGISTER_SALE                PROCEDURE               VALID
+SALES_AUDIT_AIU              TRIGGER                 VALID
+SALES_PRICE_BIU              TRIGGER                 VALID
+V_SALES_DETAILS              VIEW                    VALID
+V_SALES_SUMMARY              VIEW                    VALID
+
+8 rows selected.
+
+PASS 6 sales, 17 units, 83.00 revenue, 7 log rows. All objects valid.
+
+PL/SQL procedure successfully completed.

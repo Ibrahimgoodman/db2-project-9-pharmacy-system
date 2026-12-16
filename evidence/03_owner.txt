@@ -1,0 +1,146 @@
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+View created.
+
+
+View created.
+
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+MEDICINEID NAME                 CATEGORY             PRICE STOCKQUANTITY
+---------- -------------------- --------------- ---------- -------------
+         1 Paracetamol          Pain relief            4.5            12
+         2 Ibuprofen            Pain relief              6             7
+         3 Amoxicillin          Antibiotics           12.5             0
+         4 Cetirizine           Allergy                  3            15
+         5 Vitamin C            Supplements              8            25
+
+
+CUSTOMERID NAME                 PHONE
+---------- -------------------- --------------------
+         1 Maya Ali             0500000001
+         2 Omar Sami            0500000002
+         3 Lina Noor            0500000003
+         4 Rami Adel            0500000004
+         5 Sara Zaki            0500000005
+
+
+GRANTEE        TABLE_NAME             PRIVILEGE        GRA
+-------------- ---------------------- ---------------- ---
+USER2          CUSTOMERS              SELECT           NO
+USER2          MEDICINES              SELECT           YES
+USER2          MEDICINES              UPDATE           NO
+USER2          REGISTER_SALE          EXECUTE          NO
+USER2          SALES                  INSERT           NO
+USER2          SALES                  SELECT           NO
+USER2          SALES                  UPDATE           NO
+USER2          SALES_LOG              SELECT           NO
+
+8 rows selected.
+
+03 complete. Connect as USER2.

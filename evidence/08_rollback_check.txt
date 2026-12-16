@@ -1,0 +1,8 @@
+PASS USER2 registered the last 7 units of Ibuprofen
+PASS original total stayed 24.00 after price change
+PASS rollback restored stock, sales and audit rows
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.

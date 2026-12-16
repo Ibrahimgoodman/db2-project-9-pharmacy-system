@@ -1,0 +1,31 @@
+@01_dba.sql
+
+CONNECTED_AS       CONTAINER_NAME
+------------------ -------------------------
+SYS                FREEPDB1
+
+
+DEFAULT_TABLESPACE
+-------------------------
+USERS
+
+
+PL/SQL procedure successfully completed.
+
+New MANAGER_USER password:
+
+User created.
+
+
+Role created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+01 complete. Note the default permanent tablespace for script 02.

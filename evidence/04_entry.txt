@@ -1,0 +1,45 @@
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+ENTERED_BY       SALEID MEDICINEID CUSTOMERID SALEDATE              QUANTITY      TOTAL
+------------ ---------- ---------- ---------- ------------------- ---------- ----------
+USER2                 1          1          1 2025-03-01 00:00:00          2          9
+USER2                 2          2          2 2025-03-02 00:00:00          4         24
+USER2                 3          3          3 2025-03-03 00:00:00          1       12.5
+USER2                 4          4          4 2025-03-04 00:00:00          5         15
+USER2                 5          1          5 2025-03-05 00:00:00          3       13.5
+
+
+TABLE_NAME               PRIVILEGE          GRA
+------------------------ ------------------ ---
+CUSTOMERS                SELECT             NO
+MEDICINES                SELECT             YES
+MEDICINES                UPDATE             NO
+REGISTER_SALE            EXECUTE            NO
+SALES                    INSERT             NO
+SALES                    SELECT             NO
+SALES                    UPDATE             NO
+SALES_LOG                SELECT             NO
+
+8 rows selected.
